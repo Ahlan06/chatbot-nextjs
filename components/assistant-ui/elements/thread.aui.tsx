@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Raccourcis } from "@/components/accueil";
 import { ChatComposer } from "@/components/chat-composer";
 import { Chargement } from "@/components/chargement";
+import { Particules } from "@/components/particules";
 import {
   ActionBarMorePrimitive,
   ActionBarPrimitive,
@@ -75,7 +76,7 @@ export const Thread: FC = () => {
 
   return (
     <ThreadPrimitive.Root
-      className="aui-root aui-thread-root bg-background @container flex h-full flex-col"
+      className="aui-root aui-thread-root bg-background @container relative isolate flex h-full flex-col"
       style={{
         ["--thread-max-width" as string]: "48rem",
         ["--composer-bg" as string]:
@@ -84,6 +85,9 @@ export const Thread: FC = () => {
         ["--composer-padding" as string]: "8px",
       }}
     >
+      <AuiIf condition={isNewChatView}>
+        <Particules />
+      </AuiIf>
       <ThreadPrimitive.Viewport
         turnAnchor="top"
         data-slot="aui_thread-viewport"
