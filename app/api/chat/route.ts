@@ -13,6 +13,12 @@ const CONSIGNES =
 const MODELE = process.env.CHAT_MODEL || 'anthropic/claude-haiku-5.5';
 
 export async function POST(req: Request) {
+  // Refuse les appels venant d'un autre site (ce n'est pas une authentification).
+  const provenance = req.headers.get('sec-fetch-site');
+  if (provenance && provenance !== 'same-origin' && provenance !== 'none') {
+    return new Response('Origine non autorisée.', { status: 403 });
+  }
+
   // Garde-fous : un chatbot public peut coûter cher si on en abuse.
   const corps = await req.text();
   if (corps.length > 4_000_000) {

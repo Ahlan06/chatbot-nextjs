@@ -1,13 +1,16 @@
-import type { Metadata } from 'next';
-import '@fontsource-variable/bricolage-grotesque';
-import './globals.css';
+import type { Metadata } from "next";
+import "@fontsource-variable/bricolage-grotesque";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import "./globals.css";
 
-export const metadata: Metadata = { title: 'Mon chatbot' };
+export const metadata: Metadata = { title: "Mon chatbot" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body className="antialiased">
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
     </html>
   );
 }

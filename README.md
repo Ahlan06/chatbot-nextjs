@@ -15,3 +15,6 @@ Chatbot web (Next.js, AI SDK, Vercel AI Gateway) avec réponses en direct et par
 
 ## Personnaliser
 Dans `app/api/chat/route.ts` : `CONSIGNES` (personnalité) et `CHAT_MODEL` (modèle).
+
+## Interface
+Basée sur le template `minimal` de [assistant-ui](https://github.com/assistant-ui/assistant-ui) (licence MIT, voir `components/assistant-ui/LICENSE`).
