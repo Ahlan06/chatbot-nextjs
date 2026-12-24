@@ -32,7 +32,6 @@ export function Accueil() {
 
   return (
     <div className="accueil">
-      <h1>Qu’est-ce qu’on fait aujourd’hui ?</h1>
       <div className="orbite">
         {pret && (
           <Orbite

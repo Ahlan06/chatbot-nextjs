@@ -120,6 +120,7 @@ export const Thread: FC = () => {
               "sticky bottom-0 z-10 mt-auto",
             )}
           >
+            {isEmpty && <h1 className="question">Qu’est-ce qu’on fait aujourd’hui ?</h1>}
             {!isEmpty && <ThreadScrollToBottom />}
             <Composer />
           </ThreadPrimitive.ViewportFooter>
