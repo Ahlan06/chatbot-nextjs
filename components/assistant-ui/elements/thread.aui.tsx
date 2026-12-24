@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Raccourcis } from "@/components/accueil";
 import { ChatComposer } from "@/components/chat-composer";
+import { Chargement } from "@/components/chargement";
 import {
   ActionBarMorePrimitive,
   ActionBarPrimitive,
@@ -104,6 +105,7 @@ export const Thread: FC = () => {
             <ThreadPrimitive.Messages>
               {() => <ThreadMessage />}
             </ThreadPrimitive.Messages>
+            <Chargement />
           </div>
 
           <ThreadPrimitive.ViewportFooter
@@ -184,19 +186,6 @@ const AssistantMessage: FC = () => {
             return null;
           }}
         </MessagePrimitive.Parts>
-        <AuiIf
-          condition={(s) =>
-            s.message.status?.type === "running" && s.message.parts.length === 0
-          }
-        >
-          <span
-            data-slot="aui_assistant-message-indicator"
-            className="animate-pulse font-sans motion-reduce:animate-none"
-            aria-label="Assistant is working"
-          >
-            {"●"}
-          </span>
-        </AuiIf>
         <MessageError />
       </div>
 
