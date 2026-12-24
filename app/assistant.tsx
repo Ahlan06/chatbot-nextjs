@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { AssistantRuntimeProvider, SimpleImageAttachmentAdapter } from "@assistant-ui/react";
+import { useState, type MouseEvent } from "react";
+import {
+  AssistantRuntimeProvider,
+  AuiIf,
+  SimpleImageAttachmentAdapter,
+  ThreadListItemPrimitive,
+  ThreadListPrimitive,
+  useRemoteThreadListRuntime,
+} from "@assistant-ui/react";
 import { useChatRuntime, AssistantChatTransport } from "@assistant-ui/ai-sdk";
-import { PanelLeftIcon, SquarePenIcon } from "lucide-react";
+import { PanelLeftIcon, SquarePenIcon, Trash2Icon } from "lucide-react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { GithubIcon } from "@hugeicons/core-free-icons";
 import { Thread } from "@/components/assistant-ui/elements/thread.aui";
+import { discussions } from "@/components/discussions";
 
 // Images uniquement, 1 Mo maximum chacune.
 class ImagesLegeres extends SimpleImageAttachmentAdapter {
@@ -19,34 +27,43 @@ class ImagesLegeres extends SimpleImageAttachmentAdapter {
   }
 }
 
-function Conversation({ modele }: { modele: string }) {
-  const runtime = useChatRuntime({
+// Une instance par discussion ouverte.
+function useDiscussion() {
+  return useChatRuntime({
     transport: new AssistantChatTransport({ api: "/api/chat" }),
     adapters: { attachments: new ImagesLegeres() },
   });
+}
+
+function Discussion() {
+  const supprimer = (e: MouseEvent) => {
+    if (!window.confirm("Supprimer cette discussion ?")) e.preventDefault();
+  };
   return (
-    <AssistantRuntimeProvider runtime={runtime}>
-      <Thread />
-      <p className="mention">
-        Réponses générées par une IA ({modele}), à vérifier.
-      </p>
-    </AssistantRuntimeProvider>
+    <ThreadListItemPrimitive.Root className="discussion">
+      <ThreadListItemPrimitive.Trigger className="titre">
+        <ThreadListItemPrimitive.Title fallback="Discussion sans titre" />
+      </ThreadListItemPrimitive.Trigger>
+      <ThreadListItemPrimitive.Delete className="icone supprimer" onClick={supprimer} aria-label="Supprimer la discussion">
+        <Trash2Icon size={15} />
+      </ThreadListItemPrimitive.Delete>
+    </ThreadListItemPrimitive.Root>
   );
 }
 
 export function Assistant({ modele }: { modele: string }) {
-  const [numero, setNumero] = useState(0);
+  const runtime = useRemoteThreadListRuntime({ runtimeHook: useDiscussion, adapter: discussions });
   // null : ouverte sur grand écran, fermée sur mobile.
   const [ouverte, setOuverte] = useState<boolean | null>(null);
 
   const basculer = () =>
     setOuverte((o) => !(o ?? window.matchMedia("(min-width: 768px)").matches));
-  const nouvelle = () => {
-    setNumero((n) => n + 1);
+  const fermerSurMobile = () => {
     if (!window.matchMedia("(min-width: 768px)").matches) setOuverte(false);
   };
 
   return (
+    <AssistantRuntimeProvider runtime={runtime}>
     <div className="appli" data-barre={ouverte === null ? "auto" : ouverte ? "ouverte" : "fermee"}>
       <aside className="barre">
         <div className="barre-tete">
@@ -55,9 +72,16 @@ export function Assistant({ modele }: { modele: string }) {
             <PanelLeftIcon size={18} />
           </button>
         </div>
-        <button type="button" className="nouvelle" onClick={nouvelle}>
+        <ThreadListPrimitive.New className="nouvelle" onClick={fermerSurMobile}>
           <SquarePenIcon size={17} /> Nouvelle discussion
-        </button>
+        </ThreadListPrimitive.New>
+        <div className="liste" onClick={(e) => { if ((e.target as HTMLElement).closest(".titre")) fermerSurMobile(); }}>
+          <ThreadListPrimitive.Items>{() => <Discussion />}</ThreadListPrimitive.Items>
+        </div>
+        <AuiIf condition={(s) => !s.threads.isLoading && s.threads.threadIds.length === 0}>
+          <p className="vide">Aucune discussion enregistrée.</p>
+        </AuiIf>
+        <p className="vide note">Enregistrées dans ce navigateur uniquement.</p>
       </aside>
       <main className="panneau">
         <header className="entete">
@@ -72,9 +96,13 @@ export function Assistant({ modele }: { modele: string }) {
           </a>
         </header>
         <div className="fil">
-          <Conversation key={numero} modele={modele} />
+          <Thread />
+          <p className="mention">
+            Réponses générées par une IA ({modele}), à vérifier.
+          </p>
         </div>
       </main>
     </div>
+    </AssistantRuntimeProvider>
   );
 }
