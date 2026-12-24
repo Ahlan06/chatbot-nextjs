@@ -12,6 +12,22 @@ const CONSIGNES =
 
 const MODELE = process.env.CHAT_MODEL || 'anthropic/claude-haiku-5.5';
 
+// Détail complet dans les logs Vercel ; au visiteur, seulement un code et une piste.
+function expliquer(erreur: unknown) {
+  console.error('Erreur du modèle', MODELE, erreur);
+  const e = erreur as { statusCode?: number; type?: string; name?: string; message?: string };
+  const code = [e?.statusCode, e?.type ?? e?.name].filter(Boolean).join(' ') || 'inconnue';
+  let piste = 'Regarde les logs Vercel.';
+  if (/credit card|customer_verification/i.test(`${e?.type} ${e?.message}`))
+    piste = 'AI Gateway demande une carte bancaire sur le compte Vercel.';
+  else if (e?.statusCode === 401) piste = 'Clé AI Gateway absente ou invalide.';
+  else if (e?.statusCode === 402) piste = 'Crédits AI Gateway insuffisants.';
+  else if (e?.statusCode === 403) piste = 'Accès refusé à ce modèle ou à ce compte.';
+  else if (e?.statusCode === 404) piste = 'Modèle introuvable : vérifie CHAT_MODEL.';
+  else if (e?.statusCode === 429) piste = 'Limite atteinte, réessaie plus tard.';
+  return `Erreur ${code}. ${piste}`;
+}
+
 export async function POST(req: Request) {
   // Refuse les appels venant d'un autre site (ce n'est pas une authentification).
   const provenance = req.headers.get('sec-fetch-site');
@@ -46,6 +62,6 @@ export async function POST(req: Request) {
   });
 
   return createUIMessageStreamResponse({
-    stream: toUIMessageStream({ stream: result.stream }),
+    stream: toUIMessageStream({ stream: result.stream, onError: expliquer }),
   });
 }
