@@ -46,11 +46,11 @@ export function Demarrage() {
                   className="toast"
                   style={{ zIndex: i }}
                   initial={{ opacity: 0, y: 60 }}
-                  animate={{ opacity: 1 - rang * 0.25, y: -rang * 16, scale: 1 - rang * 0.06 }}
+                  animate={{ opacity: 1, y: -rang * 16, scale: 1 - rang * 0.06 }}
                   transition={{ type: "spring", stiffness: 320, damping: 28 }}
                 >
-                  <strong>{m.titre}</strong>
-                  <span>{m.texte}</span>
+                  <strong style={{ visibility: rang ? "hidden" : "visible" }}>{m.titre}</strong>
+                  <span style={{ visibility: rang ? "hidden" : "visible" }}>{m.texte}</span>
                 </motion.div>
               );
             })}
