@@ -15,7 +15,8 @@ const MODELE = process.env.CHAT_MODEL || 'anthropic/claude-haiku-5.5';
 // Détail complet dans les logs Vercel ; au visiteur, seulement un code et une piste.
 function expliquer(erreur: unknown) {
   console.error('Erreur du modèle', MODELE, erreur);
-  const e = erreur as { statusCode?: number; type?: string; name?: string; message?: string };
+  type Detail = { statusCode?: number; type?: string; name?: string; message?: string; lastError?: unknown };
+  const e = ((erreur as Detail)?.lastError ?? erreur) as Detail; // après plusieurs essais, la cause est dans lastError
   const code = [e?.statusCode, e?.type ?? e?.name].filter(Boolean).join(' ') || 'inconnue';
   let piste = 'Regarde les logs Vercel.';
   if (/credit card|customer_verification/i.test(`${e?.type} ${e?.message}`))
