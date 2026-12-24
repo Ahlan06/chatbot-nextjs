@@ -192,6 +192,8 @@
 
 .rayons { position: absolute; inset: 0 0 auto 0; height: min(600px, 100%); z-index: -1; pointer-events: none; mask-image: linear-gradient(#000 55%, transparent 92%); }
 
+.rayons > div { position: absolute; inset: 0; }
+
 /* Le menu de PromptBar doit pouvoir dépasser du halo */
 .border-glow-card > .border-glow-inner { overflow: visible; }
 .aui-composer-root > .border-glow-card { z-index: 20; }
