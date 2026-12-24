@@ -113,10 +113,10 @@ export const Thread: FC = () => {
           <ThreadPrimitive.ViewportFooter
             className={cn(
               "aui-thread-viewport-footer bg-background flex flex-col gap-4 overflow-visible pb-4 md:pb-6",
-              isEmpty ? "mt-auto" : "sticky bottom-0 mt-auto",
+              "sticky bottom-0 z-10 mt-auto",
             )}
           >
-            <ThreadScrollToBottom />
+            {!isEmpty && <ThreadScrollToBottom />}
             <Composer />
           </ThreadPrimitive.ViewportFooter>
         </div>

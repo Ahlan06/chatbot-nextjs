@@ -30,6 +30,7 @@ export function Demarrage() {
 
   function passer() {
     sessionStorage.setItem("demarrage", "vu");
+    window.dispatchEvent(new Event("demarrage-fini"));
     setVisible(false);
   }
 
