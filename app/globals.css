@@ -179,16 +179,11 @@
 }
 
 /* Accueil */
-.accueil { margin: auto 0; padding: 24px 0 32px; }
 /* La question, juste au-dessus de la zone de saisie */
 .question { font-family: 'Source Serif 4 Variable', Georgia, serif; font-size: clamp(1.35rem, 4vw, 2.1rem); font-weight: 700; text-align: center; margin: 0; }
-/* La hauteur minimale évite que les boutons sautent quand l’orbite apparaît */
-.orbite { min-height: 220px; display: grid; align-items: center; }
-.orbite h2 { font-family: 'Source Serif 4 Variable', Georgia, serif; font-size: clamp(1.1rem, 3vw, 1.6rem); font-weight: 600; margin: 0; }
 .raccourcis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .raccourcis button { padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); cursor: pointer; font-size: .9rem; }
 .raccourcis button:hover { border-color: var(--primary); color: var(--primary); }
-@media (max-width: 560px) { .orbite { min-height: 130px; } }
 
 .rayons { position: absolute; inset: 0 0 auto 0; height: min(600px, 100%); z-index: -1; pointer-events: none; mask-image: linear-gradient(#000 55%, transparent 92%); }
 

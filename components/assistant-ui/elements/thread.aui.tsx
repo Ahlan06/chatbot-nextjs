@@ -6,7 +6,7 @@ import { ToolFallback } from "@/components/assistant-ui/elements/tool-fallback.a
 import { TooltipIconButton } from "@/components/assistant-ui/elements/tooltip-icon-button";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Accueil } from "@/components/accueil";
+import { Raccourcis } from "@/components/accueil";
 import { Rayons } from "@/components/rayons";
 import { ChatComposer } from "@/components/chat-composer";
 import BorderGlow from "@/components/react-bits/BorderGlow";
@@ -98,9 +98,6 @@ export const Thread: FC = () => {
             "mx-auto flex w-full max-w-(--thread-max-width) flex-1 flex-col px-4 pt-4",
                       )}
         >
-          <AuiIf condition={isNewChatView}>
-            <Accueil />
-          </AuiIf>
           <AuiIf condition={isHistoryLoadingView}>
             <ThreadHistorySkeleton />
           </AuiIf>
@@ -121,6 +118,7 @@ export const Thread: FC = () => {
             )}
           >
             {isEmpty && <h1 className="question">Qu’est-ce qu’on fait aujourd’hui ?</h1>}
+            {isEmpty && <Raccourcis />}
             {!isEmpty && <ThreadScrollToBottom />}
             <Composer />
           </ThreadPrimitive.ViewportFooter>

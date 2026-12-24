@@ -11,7 +11,7 @@ const RACCOURCIS = [
   { titre: "Images", message: "Je vais t’envoyer une image. Dis-moi ce que tu peux en faire." },
 ];
 
-export function Accueil() {
+export function Raccourcis() {
   const aui = useAui();
   const envoyer = (message: string) => {
     const composer = aui.composer();
@@ -20,14 +20,12 @@ export function Accueil() {
   };
 
   return (
-    <div className="accueil">
-      <div className="raccourcis">
-        {RACCOURCIS.map(({ titre, message }) => (
-          <button key={titre} type="button" onClick={() => envoyer(message)}>
-            {titre}
-          </button>
-        ))}
-      </div>
+    <div className="raccourcis">
+      {RACCOURCIS.map(({ titre, message }) => (
+        <button key={titre} type="button" onClick={() => envoyer(message)}>
+          {titre}
+        </button>
+      ))}
     </div>
   );
 }
