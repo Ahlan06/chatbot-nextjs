@@ -1,9 +1,9 @@
 // Monogramme AM (Ahlan MIRA). Le même tracé sert d’icône d’onglet : app/icon.svg.
-export function Logo({ taille = 22 }: { taille?: number }) {
+export function Logo({ hauteur = 20 }: { hauteur?: number }) {
   return (
-    <svg className="monogramme" viewBox="0 0 48 48" width={taille} height={taille} fill="currentColor" aria-hidden="true">
-      <path d="M0 48C1 26 8 9 21 0V48H12V34C8.5 37 7 42 7 48Z" />
-      <path d="M26 0C27 11 30 18 37 23C44 18 47 11 48 0V48H39V31L37 33L35 31V48H26Z" />
+    <svg className="monogramme" viewBox="0 0 60 40" width={hauteur * 1.5} height={hauteur} fill="currentColor" aria-hidden="true">
+      <path d="M0 40C12 34 19 20 20 0h8v40h-9V27C16 33 12 37 7 40Z" />
+      <path d="M31 0c1 9 5 15 11 18 5-3 9-9 10-18h8v40h-9V20c-2 4-5 7-9 9-4-2-7-5-8-8v19h-3Z" />
     </svg>
   );
 }
