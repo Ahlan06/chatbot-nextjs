@@ -15,6 +15,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { GithubIcon } from "@hugeicons/core-free-icons";
 import { Thread } from "@/components/assistant-ui/elements/thread.aui";
 import { discussions } from "@/components/discussions";
+import { Logo } from "@/components/logo";
 
 // Images uniquement, 1 Mo maximum chacune.
 class ImagesLegeres extends SimpleImageAttachmentAdapter {
@@ -88,7 +89,7 @@ export function Assistant({ modele }: { modele: string }) {
           <button type="button" className="icone ouvrir" onClick={basculer} aria-label="Ouvrir la barre latérale">
             <PanelLeftIcon size={18} />
           </button>
-          <p className="auteur">Produit par Ahlan MIRA</p>
+          <p className="auteur"><Logo /> Produit par Ahlan MIRA</p>
           <a href="https://github.com/Ahlan06/chatbot-nextjs" target="_blank" rel="noreferrer">
             Code source
           </a>
