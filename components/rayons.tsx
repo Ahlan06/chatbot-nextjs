@@ -2,9 +2,9 @@
 
 import type { ComponentType } from "react";
 import { useDemarrageFini } from "@/components/demarrage";
-import SideRays from "@/components/react-bits/SideRays";
+import LightRays from "@/components/react-bits/LightRays";
 
-const Lumiere = SideRays as unknown as ComponentType<Record<string, unknown>>;
+const Lumiere = LightRays as unknown as ComponentType<Record<string, unknown>>;
 
 // Rayons de lumière derrière l’écran d’accueil.
 export function Rayons() {
@@ -12,25 +12,29 @@ export function Rayons() {
   return (
     <div className="rayons">
       <Lumiere
-        rayColor1="#FFC46B"
-        rayColor2="#96c8ff"
-        origin="top-right"
-        speed={2.5}
-        intensity={2}
-        spread={2}
-        density={5}
+        raysOrigin="top-center"
+        raysColor="#ffffff"
+        raysSpeed={1}
+        lightSpread={0.5}
+        rayLength={3}
+        glow={0.6}
+        haze={0.25}
         followMouse
-        blend={0.6}
-        sharpness={0.5}
+        mouseInfluence={0.1}
+        rayDensity={1}
         tilt={0}
-        falloff={1.6}
-        glow={1}
+        raySharpness={0.35}
+        atmosphere={1}
+        intensity={1}
+        fadeDistance={1}
         saturation={1}
-        dust={0}
-        mouseInfluence={0.5}
+        noiseAmount={0}
+        distortion={0}
+        pulsating={false}
+        cursorShadow
+        clickPulse
         intro
         lightMode={false}
-        opacity={1}
       />
     </div>
   );
