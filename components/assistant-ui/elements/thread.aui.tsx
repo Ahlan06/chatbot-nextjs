@@ -7,6 +7,7 @@ import { TooltipIconButton } from "@/components/assistant-ui/elements/tooltip-ic
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Accueil } from "@/components/accueil";
+import { Rayons } from "@/components/rayons";
 import { ChatComposer } from "@/components/chat-composer";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import {
@@ -75,7 +76,7 @@ export const Thread: FC = () => {
 
   return (
     <ThreadPrimitive.Root
-      className="aui-root aui-thread-root bg-background @container flex h-full flex-col"
+      className="aui-root aui-thread-root bg-background @container relative isolate flex h-full flex-col"
       style={{
         ["--thread-max-width" as string]: "48rem",
         ["--composer-bg" as string]:
@@ -84,6 +85,9 @@ export const Thread: FC = () => {
         ["--composer-padding" as string]: "8px",
       }}
     >
+      <AuiIf condition={isNewChatView}>
+        <Rayons />
+      </AuiIf>
       <ThreadPrimitive.Viewport
         turnAnchor="top"
         data-slot="aui_thread-viewport"

@@ -11,6 +11,19 @@ const MESSAGES = [
 ];
 const INTERVALLE = 700;
 
+// Vrai quand l’écran de démarrage est passé : les animations de l’accueil peuvent commencer.
+export function useDemarrageFini() {
+  const [fini, setFini] = useState(false);
+  useEffect(() => {
+    const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calme || sessionStorage.getItem("demarrage")) return setFini(true);
+    const terminer = () => setFini(true);
+    window.addEventListener("demarrage-fini", terminer);
+    return () => window.removeEventListener("demarrage-fini", terminer);
+  }, []);
+  return fini;
+}
+
 // Écran d'accueil animé : les notifications s'empilent, puis la page apparaît.
 export function Demarrage() {
   const [visible, setVisible] = useState(true);

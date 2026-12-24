@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, type ComponentType } from "react";
+import type { ComponentType } from "react";
 import { useAui } from "@assistant-ui/react";
+import { useDemarrageFini } from "@/components/demarrage";
 import MagicBento from "@/components/react-bits/MagicBento";
 
 // Composant écrit en JavaScript : sans cela, TypeScript déduit des types trop stricts de ses cartes de démo.
@@ -26,14 +27,7 @@ export function Accueil() {
   };
 
   // La grille attend la fin de l’écran de démarrage pour que son animation soit visible.
-  const [pret, setPret] = useState(false);
-  useEffect(() => {
-    const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (calme || sessionStorage.getItem("demarrage")) return setPret(true);
-    const afficher = () => setPret(true);
-    window.addEventListener("demarrage-fini", afficher);
-    return () => window.removeEventListener("demarrage-fini", afficher);
-  }, []);
+  const pret = useDemarrageFini();
 
   const cartes = CARTES.map(({ titre, description, largeur, icone: Icone, message }) => ({
     title: titre,
