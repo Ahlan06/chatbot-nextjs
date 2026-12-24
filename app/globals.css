@@ -138,28 +138,30 @@
   }
 }
 
-/* Couleurs du projet */
+/* Couleurs du projet : fond noir */
 :root {
-  --background: #fafafa;
-  --foreground: #161616;
-  --primary: #1f5c45;
-  --primary-foreground: #ffffff;
-  --muted: #ececea;
-  --muted-foreground: #5f5f5c;
-  --accent: #e8e8e6;
-  --border: #dededb;
-  --ring: #1f5c45;
+  --background: #000000;
+  --foreground: #f2f2f0;
+  --card: #111113;
+  --popover: #141416;
+  --primary: #6fcf9f;
+  --primary-foreground: #06140d;
+  --muted: #1b1b1e;
+  --muted-foreground: #a0a09c;
+  --accent: #222226;
+  --border: #29292d;
+  --ring: #6fcf9f;
 }
 
 /* Disposition : barre latérale + panneau */
-.appli { display: flex; height: 100dvh; background: #f0f0ee; }
+.appli { display: flex; height: 100dvh; background: var(--background); }
 .barre { width: 260px; flex: none; display: flex; flex-direction: column; gap: 12px; padding: 14px 8px; }
 .barre-tete { display: flex; align-items: center; justify-content: space-between; padding-left: 10px; }
 .logo { font-weight: 700; letter-spacing: -0.02em; }
 .icone { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; color: var(--muted-foreground); }
 .icone:hover { background: var(--accent); }
-.nouvelle { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #e4e4e2; font-size: .92rem; cursor: pointer; text-align: left; }
-.nouvelle:hover { background: #dcdcd9; }
+.nouvelle { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--muted); font-size: .92rem; cursor: pointer; text-align: left; }
+.nouvelle:hover { background: var(--accent); }
 .panneau { flex: 1; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid var(--border); border-radius: 18px; background: var(--background); overflow: hidden; }
 .entete { display: flex; align-items: center; justify-content: flex-end; gap: 12px; height: 54px; flex: none; padding: 0 16px; border-bottom: 1px solid var(--border); font-size: .9rem; }
 .entete .ouvrir { display: none; margin-right: auto; }
@@ -173,7 +175,7 @@
   .panneau { margin: 0; border: 0; border-radius: 0; }
   [data-barre="auto"] .barre { display: none; }
   [data-barre="auto"] .entete .ouvrir { display: grid; }
-  [data-barre="ouverte"] .barre { position: fixed; inset: 0 auto 0 0; z-index: 50; background: #f0f0ee; box-shadow: 0 0 40px rgb(0 0 0 / .18); }
+  [data-barre="ouverte"] .barre { position: fixed; inset: 0 auto 0 0; z-index: 50; background: var(--background); box-shadow: 0 0 40px rgb(0 0 0 / .18); }
 }
 
 /* Accueil */
@@ -184,7 +186,7 @@
 .orbite { min-height: 220px; display: grid; align-items: center; }
 .orbite h2 { font-family: 'Source Serif 4 Variable', Georgia, serif; font-size: clamp(1.1rem, 3vw, 1.6rem); font-weight: 600; margin: 0; }
 .raccourcis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
-.raccourcis button { padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: #fff; cursor: pointer; font-size: .9rem; }
+.raccourcis button { padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); cursor: pointer; font-size: .9rem; }
 .raccourcis button:hover { border-color: var(--primary); color: var(--primary); }
 @media (max-width: 560px) { .orbite { min-height: 130px; } }
 
@@ -197,6 +199,6 @@
 /* Démarrage */
 .demarrage { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; background: var(--background); }
 .pile { position: relative; width: min(340px, calc(100vw - 40px)); height: 110px; }
-.toast { position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: 16px 18px; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / .08); transform-origin: top center; }
+.toast { position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / .08); transform-origin: top center; }
 .toast span { color: var(--muted-foreground); font-size: .9rem; }
 .passer { font-size: .85rem; color: var(--muted-foreground); text-decoration: underline; cursor: pointer; padding: 8px 12px; }

@@ -157,10 +157,10 @@ const Composer: FC = () => (
   <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col">
     <BorderGlow
       glowColor="155 55 35"
-      backgroundColor="#ffffff"
+      backgroundColor="#111113"
       borderRadius={22}
       glowRadius={28}
-      colors={["#1f5c45", "#ffe27a", "#7fbf9f"]}
+      colors={["#6fcf9f", "#ffe27a", "#96c8ff"]}
     >
       <ChatComposer />
     </BorderGlow>

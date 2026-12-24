@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Mon chatbot" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" className="dark">
       <body className="antialiased">
         <TooltipProvider>{children}</TooltipProvider>
       </body>

@@ -63,10 +63,10 @@ export function ChatComposer() {
       onSend={envoyer}
       onStop={() => aui.thread().cancelRun()}
       onAttach={choisir}
-      background="#ffffff"
-      color="#14241d"
-      menuBackground="#ffffff"
-      sparkColor="#1f5c45"
+      background="#111113"
+      color="#f2f2f0"
+      menuBackground="#141416"
+      sparkColor="#6fcf9f"
       width={736}
       radius={22}
     />

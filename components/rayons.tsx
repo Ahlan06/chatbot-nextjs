@@ -29,7 +29,7 @@ export function Rayons() {
         dust={0}
         mouseInfluence={0.5}
         intro
-        lightMode // fond clair : sans cela, les rayons paraissent gris
+        lightMode={false}
         opacity={1}
       />
     </div>
