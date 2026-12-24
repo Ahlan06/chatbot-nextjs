@@ -18,3 +18,4 @@ Dans `app/api/chat/route.ts` : `CONSIGNES` (personnalité) et `CHAT_MODEL` (mod�
 
 ## Interface
 Basée sur le template `minimal` de [assistant-ui](https://github.com/assistant-ui/assistant-ui) (licence MIT, voir `components/assistant-ui/LICENSE`).
+La barre de saisie vient de [React Bits](https://reactbits.dev) (voir `components/react-bits/LICENSE.md`).

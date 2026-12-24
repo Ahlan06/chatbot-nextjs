@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/bricolage-grotesque";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 

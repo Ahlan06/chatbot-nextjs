@@ -26,7 +26,7 @@ function Conversation({ modele }: { modele: string }) {
     <AssistantRuntimeProvider runtime={runtime}>
       <Thread />
       <p className="mention">
-        {modele} · Réponses générées par une IA, à vérifier.
+        Réponses générées par une IA ({modele}), à vérifier.
       </p>
     </AssistantRuntimeProvider>
   );
@@ -63,7 +63,7 @@ export function Assistant({ modele }: { modele: string }) {
             <PanelLeftIcon size={18} />
           </button>
           <a href="https://github.com/Ahlan06/chatbot-nextjs" target="_blank" rel="noreferrer">
-            Code source ↗
+            Code source
           </a>
         </header>
         <div className="fil">

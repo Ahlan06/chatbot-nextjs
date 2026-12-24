@@ -35,7 +35,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
@@ -162,7 +162,7 @@
 .icone:hover { background: var(--accent); }
 .nouvelle { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--muted); font-size: .92rem; cursor: pointer; text-align: left; }
 .nouvelle:hover { background: var(--accent); }
-.panneau { flex: 1; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid var(--border); border-radius: 18px; background: var(--background); overflow: hidden; }
+.panneau { flex: 1; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--background); overflow: hidden; }
 .entete { display: flex; align-items: center; justify-content: flex-end; gap: 12px; height: 54px; flex: none; padding: 0 16px; border-bottom: 1px solid var(--border); font-size: .9rem; }
 .entete .ouvrir { display: none; margin-right: auto; }
 .fil { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -180,22 +180,7 @@
 
 /* Accueil */
 /* La question, juste au-dessus de la zone de saisie */
-.question { font-family: 'Source Serif 4 Variable', Georgia, serif; font-size: clamp(1.35rem, 4vw, 2.1rem); font-weight: 700; text-align: center; margin: 0; }
+.question { font-size: clamp(1.35rem, 4vw, 2.1rem); font-weight: 700; text-align: center; margin: 0; }
 .raccourcis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.raccourcis button { padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); cursor: pointer; font-size: .9rem; }
+.raccourcis button { padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); cursor: pointer; font-size: .9rem; }
 .raccourcis button:hover { border-color: var(--primary); color: var(--primary); }
-
-.rayons { position: absolute; inset: 0 0 auto 0; height: min(600px, 100%); z-index: -1; pointer-events: none; mask-image: linear-gradient(#000 55%, transparent 92%); }
-
-.rayons > div { position: absolute; inset: 0; }
-
-/* Le menu de PromptBar doit pouvoir dépasser du halo */
-.border-glow-card > .border-glow-inner { overflow: visible; }
-.aui-composer-root > .border-glow-card { z-index: 20; }
-
-/* Démarrage */
-.demarrage { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; background: var(--background); }
-.pile { position: relative; width: min(340px, calc(100vw - 40px)); height: 110px; }
-.toast { position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / .08); transform-origin: top center; }
-.toast span { color: var(--muted-foreground); font-size: .9rem; }
-.passer { font-size: .85rem; color: var(--muted-foreground); text-decoration: underline; cursor: pointer; padding: 8px 12px; }
