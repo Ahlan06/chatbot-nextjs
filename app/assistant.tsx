@@ -4,6 +4,8 @@ import { useState } from "react";
 import { AssistantRuntimeProvider, SimpleImageAttachmentAdapter } from "@assistant-ui/react";
 import { useChatRuntime, AssistantChatTransport } from "@assistant-ui/ai-sdk";
 import { PanelLeftIcon, SquarePenIcon } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { GithubIcon } from "@hugeicons/core-free-icons";
 import { Thread } from "@/components/assistant-ui/elements/thread.aui";
 
 // Images uniquement, 1 Mo maximum chacune.
@@ -64,6 +66,9 @@ export function Assistant({ modele }: { modele: string }) {
           </button>
           <a href="https://github.com/Ahlan06/chatbot-nextjs" target="_blank" rel="noreferrer">
             Code source
+          </a>
+          <a className="icone" href="https://github.com/Ahlan06" target="_blank" rel="noreferrer" aria-label="Mon profil GitHub" title="Mon profil GitHub">
+            <HugeiconsIcon icon={GithubIcon} size={20} strokeWidth={1.8} />
           </a>
         </header>
         <div className="fil">
