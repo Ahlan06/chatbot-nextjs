@@ -48,7 +48,7 @@ export function Assistant({ modele }: { modele: string }) {
     <div className="appli" data-barre={ouverte === null ? "auto" : ouverte ? "ouverte" : "fermee"}>
       <aside className="barre">
         <div className="barre-tete">
-          <span className="logo">Mon chatbot</span>
+          <span className="logo">Mes discussions</span>
           <button type="button" className="icone" onClick={basculer} aria-label="Fermer la barre latérale">
             <PanelLeftIcon size={18} />
           </button>
