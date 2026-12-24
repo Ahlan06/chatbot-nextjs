@@ -12,6 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.144",
     "@assistant-ui/ai-sdk": "^0.0.24",
     "@assistant-ui/react": "^0.15.46",
     "@assistant-ui/react-markdown": "^0.14.30",

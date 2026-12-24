@@ -5,12 +5,17 @@ import {
   toUIMessageStream,
   type UIMessage,
 } from 'ai';
+import { openai } from '@ai-sdk/openai';
 
 // Personnalité du bot : modifie ce texte !
 const CONSIGNES =
   "Tu es un assistant chaleureux et clair. Tu réponds en français, de façon concise.";
 
-const MODELE = process.env.CHAT_MODEL || 'anthropic/claude-haiku-5.5';
+// Avec OPENAI_API_KEY : appel direct à OpenAI. Sinon : Vercel AI Gateway.
+const DIRECT = Boolean(process.env.OPENAI_API_KEY);
+const MODELE = DIRECT
+  ? process.env.OPENAI_MODEL || 'gpt-6-luna'
+  : process.env.CHAT_MODEL || 'anthropic/claude-haiku-5.5';
 
 // Détail complet dans les logs Vercel ; au visiteur, seulement un code et une piste.
 function expliquer(erreur: unknown) {
@@ -21,11 +26,11 @@ function expliquer(erreur: unknown) {
   let piste = 'Regarde les logs Vercel.';
   if (/credit card|customer_verification/i.test(`${e?.type} ${e?.message}`))
     piste = 'AI Gateway demande une carte bancaire sur le compte Vercel.';
-  else if (e?.statusCode === 401) piste = 'Clé AI Gateway absente ou invalide.';
-  else if (e?.statusCode === 402) piste = 'Crédits AI Gateway insuffisants.';
+  else if (e?.statusCode === 401) piste = 'Clé API absente ou invalide.';
+  else if (e?.statusCode === 402) piste = 'Crédits insuffisants.';
   else if (e?.statusCode === 403) piste = 'Accès refusé à ce modèle ou à ce compte.';
-  else if (e?.statusCode === 404) piste = 'Modèle introuvable : vérifie CHAT_MODEL.';
-  else if (e?.statusCode === 429) piste = 'Limite atteinte, réessaie plus tard.';
+  else if (e?.statusCode === 404) piste = 'Modèle introuvable : vérifie OPENAI_MODEL ou CHAT_MODEL.';
+  else if (e?.statusCode === 429) piste = 'Limite ou crédit OpenAI épuisé : vérifie la facturation.';
   return `Erreur ${code}. ${piste}`;
 }
 
@@ -56,7 +61,7 @@ export async function POST(req: Request) {
     .slice(-10);
 
   const result = streamText({
-    model: MODELE,
+    model: DIRECT ? openai(MODELE) : MODELE,
     instructions: CONSIGNES,
     messages: await convertToModelMessages(historique),
     maxOutputTokens: 800,
