@@ -1,16 +1,30 @@
+:root { --fond: #f6f8f5; --encre: #14241d; --vert: #1f5c45; --jaune: #ffe27a; --trait: #c9d3cc; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #1c1e21; }
-main { max-width: 640px; height: 100dvh; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-h1 { font-size: 1.3rem; margin: 0; }
-section { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-.bulle { max-width: 85%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.bulle.user { align-self: flex-end; background: #2457d6; color: #fff; }
-.bulle.assistant { align-self: flex-start; background: #fff; }
-.bulle img { display: block; max-width: 100%; border-radius: 8px; margin-bottom: 6px; }
-.vide { color: #606770; }
-.erreur { color: #b00020; margin: 0; }
-form { display: flex; flex-direction: column; gap: 8px; }
-.ligne { display: flex; gap: 8px; }
-input[type=text] { flex: 1; min-width: 0; padding: 12px; border: 1px solid #ccd0d5; border-radius: 10px; font-size: 1rem; }
-button { padding: 0 18px; border: 0; border-radius: 10px; background: #2457d6; color: #fff; font-size: 1rem; }
-button:disabled { opacity: .5; }
+body { margin: 0; font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; background: var(--fond); color: var(--encre); line-height: 1.45; }
+main { max-width: 680px; height: 100dvh; margin: 0 auto; padding: 0 20px 16px; display: flex; flex-direction: column; }
+header { padding: 16px 0; border-bottom: 2px solid var(--encre); }
+h1 { font-size: 1.1rem; margin: 0; }
+section { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 24px 0; }
+h2 { font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; font-weight: 750; margin: 24px 0 32px; max-width: 11ch; }
+ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); }
+li button { width: 100%; display: grid; gap: 2px; text-align: left; padding: 14px 4px; background: none; border: 0; border-bottom: 1px solid var(--trait); }
+li button:hover { background: var(--jaune); }
+li span { font-size: .92rem; color: #4d5f55; }
+button, input { font: inherit; color: inherit; }
+button, .joindre { cursor: pointer; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 85%; }
+.message.user { align-self: flex-end; background: var(--jaune); padding: 10px 14px; border-radius: 14px 14px 2px 14px; }
+.message.assistant { align-self: flex-start; border-left: 3px solid var(--vert); padding-left: 14px; }
+.message img { display: block; max-width: 100%; margin-bottom: 8px; }
+.attente { color: #4d5f55; margin: 0; }
+.erreur { color: #a3271b; margin: 0 0 8px; }
+.jointes { margin: 0 0 8px; font-size: .9rem; overflow-wrap: anywhere; }
+.jointes button { margin-left: 8px; background: none; border: 0; padding: 0; text-decoration: underline; }
+.saisie { display: flex; align-items: stretch; border: 2px solid var(--encre); border-radius: 12px; background: #fff; overflow: hidden; }
+.saisie input[type=text] { flex: 1; min-width: 0; border: 0; padding: 14px; background: none; }
+.joindre { position: relative; display: flex; align-items: center; padding: 0 14px; border-right: 1px solid var(--trait); }
+.joindre input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.envoyer { border: 0; padding: 0 20px; background: var(--vert); color: #fff; font-weight: 600; }
+.envoyer:disabled { opacity: .5; }
+.saisie:focus-within { outline: 3px solid var(--vert); outline-offset: 2px; }
+button:focus-visible, .joindre:focus-within { outline: 3px solid var(--vert); outline-offset: -3px; }

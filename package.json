@@ -13,6 +13,7 @@
   "license": "ISC",
   "dependencies": {
     "@ai-sdk/react": "^4.0.216",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "ai": "^7.1.20",
     "next": "^16.5.3",
     "react": "^19.3.1",
