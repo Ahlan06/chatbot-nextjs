@@ -150,3 +150,7 @@
   --border: #c9d3cc;
   --ring: #1f5c45;
 }
+
+/* Le menu de PromptBar doit pouvoir dépasser du halo */
+.border-glow-card > .border-glow-inner { overflow: visible; }
+.aui-composer-root > .border-glow-card { z-index: 20; }
