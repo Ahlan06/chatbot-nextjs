@@ -1,12 +1,9 @@
 "use client";
 
-import {
-  AssistantRuntimeProvider,
-  SimpleImageAttachmentAdapter,
-  Suggestions,
-  useAui,
-} from "@assistant-ui/react";
+import { useState } from "react";
+import { AssistantRuntimeProvider, SimpleImageAttachmentAdapter } from "@assistant-ui/react";
 import { useChatRuntime, AssistantChatTransport } from "@assistant-ui/ai-sdk";
+import { PanelLeftIcon, SquarePenIcon } from "lucide-react";
 import { Thread } from "@/components/assistant-ui/elements/thread.aui";
 
 // Images uniquement, 1 Mo maximum chacune.
@@ -20,26 +17,59 @@ class ImagesLegeres extends SimpleImageAttachmentAdapter {
   }
 }
 
-export const Assistant = () => {
+function Conversation({ modele }: { modele: string }) {
   const runtime = useChatRuntime({
     transport: new AssistantChatTransport({ api: "/api/chat" }),
     adapters: { attachments: new ImagesLegeres() },
   });
-
-  // Les suggestions de l'écran d'accueil : modifie-les à ton goût.
-  const aui = useAui({
-    suggestions: Suggestions([
-      { title: "Comprendre", label: "une API simplement", prompt: "Explique-moi simplement ce qu’est une API." },
-      { title: "Préparer", label: "un entretien", prompt: "Aide-moi à préparer un entretien." },
-      { title: "Trouver", label: "des idées de projets", prompt: "Donne-moi des idées de projets pour mon portfolio." },
-    ]),
-  });
-
   return (
-    <AssistantRuntimeProvider aui={aui} runtime={runtime}>
-      <div className="h-dvh">
-        <Thread />
-      </div>
+    <AssistantRuntimeProvider runtime={runtime}>
+      <Thread />
+      <p className="mention">
+        {modele} · Réponses générées par une IA, à vérifier.
+      </p>
     </AssistantRuntimeProvider>
   );
-};
+}
+
+export function Assistant({ modele }: { modele: string }) {
+  const [numero, setNumero] = useState(0);
+  // null : ouverte sur grand écran, fermée sur mobile.
+  const [ouverte, setOuverte] = useState<boolean | null>(null);
+
+  const basculer = () =>
+    setOuverte((o) => !(o ?? window.matchMedia("(min-width: 768px)").matches));
+  const nouvelle = () => {
+    setNumero((n) => n + 1);
+    if (!window.matchMedia("(min-width: 768px)").matches) setOuverte(false);
+  };
+
+  return (
+    <div className="appli" data-barre={ouverte === null ? "auto" : ouverte ? "ouverte" : "fermee"}>
+      <aside className="barre">
+        <div className="barre-tete">
+          <span className="logo">Mon chatbot</span>
+          <button type="button" className="icone" onClick={basculer} aria-label="Fermer la barre latérale">
+            <PanelLeftIcon size={18} />
+          </button>
+        </div>
+        <button type="button" className="nouvelle" onClick={nouvelle}>
+          <SquarePenIcon size={17} /> Nouvelle discussion
+        </button>
+      </aside>
+      <main className="panneau">
+        <header className="entete">
+          <button type="button" className="icone ouvrir" onClick={basculer} aria-label="Ouvrir la barre latérale">
+            <PanelLeftIcon size={18} />
+          </button>
+          <a href="https://github.com/Ahlan06/chatbot-nextjs" target="_blank" rel="noreferrer">
+            Code source ↗
+          </a>
+        </header>
+        <div className="fil">
+          <Conversation key={numero} modele={modele} />
+        </div>
+      </main>
+    </div>
+  );
+}

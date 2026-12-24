@@ -1,5 +1,9 @@
 import { Assistant } from "./assistant";
 
 export default function Home() {
-  return <Assistant />;
+  // Nom du modèle affiché sous la barre de saisie (lu au moment du déploiement).
+  const modele = process.env.OPENAI_API_KEY
+    ? process.env.OPENAI_MODEL || "gpt-6-luna"
+    : process.env.CHAT_MODEL || "anthropic/claude-haiku-5.5";
+  return <Assistant modele={modele.split("/").pop()!} />;
 }

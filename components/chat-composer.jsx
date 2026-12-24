@@ -67,7 +67,7 @@ export function ChatComposer() {
       color="#14241d"
       menuBackground="#ffffff"
       sparkColor="#1f5c45"
-      width={672}
+      width={736}
       radius={22}
     />
   );

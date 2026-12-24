@@ -35,7 +35,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
@@ -140,15 +140,54 @@
 
 /* Couleurs du projet */
 :root {
-  --background: #f6f8f5;
-  --foreground: #14241d;
+  --background: #fafafa;
+  --foreground: #161616;
   --primary: #1f5c45;
   --primary-foreground: #ffffff;
-  --muted: #ffe27a;
-  --muted-foreground: #4d5f55;
-  --accent: #e6ede8;
-  --border: #c9d3cc;
+  --muted: #ececea;
+  --muted-foreground: #5f5f5c;
+  --accent: #e8e8e6;
+  --border: #dededb;
   --ring: #1f5c45;
+}
+
+/* Disposition : barre latérale + panneau */
+.appli { display: flex; height: 100dvh; background: #f0f0ee; }
+.barre { width: 260px; flex: none; display: flex; flex-direction: column; gap: 12px; padding: 14px 8px; }
+.barre-tete { display: flex; align-items: center; justify-content: space-between; padding-left: 10px; }
+.logo { font-weight: 700; letter-spacing: -0.02em; }
+.icone { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; color: var(--muted-foreground); }
+.icone:hover { background: var(--accent); }
+.nouvelle { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #e4e4e2; font-size: .92rem; cursor: pointer; text-align: left; }
+.nouvelle:hover { background: #dcdcd9; }
+.panneau { flex: 1; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid var(--border); border-radius: 18px; background: var(--background); overflow: hidden; }
+.entete { display: flex; align-items: center; justify-content: flex-end; gap: 12px; height: 54px; flex: none; padding: 0 16px; border-bottom: 1px solid var(--border); font-size: .9rem; }
+.entete .ouvrir { display: none; margin-right: auto; }
+.fil { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fil > .aui-thread-root { flex: 1; min-height: 0; }
+.mention { flex: none; text-align: center; font-size: .75rem; color: var(--muted-foreground); padding: 0 12px 10px; }
+[data-barre="fermee"] .barre { display: none; }
+[data-barre="fermee"] .entete .ouvrir { display: grid; }
+[data-barre="fermee"] .panneau { margin-left: 8px; }
+@media (max-width: 767px) {
+  .panneau { margin: 0; border: 0; border-radius: 0; }
+  [data-barre="auto"] .barre { display: none; }
+  [data-barre="auto"] .entete .ouvrir { display: grid; }
+  [data-barre="ouverte"] .barre { position: fixed; inset: 0 auto 0 0; z-index: 50; background: #f0f0ee; box-shadow: 0 0 40px rgb(0 0 0 / .18); }
+}
+
+/* Accueil */
+.accueil { margin: auto 0; padding: 24px 0 32px; }
+.accueil h1 { font-family: 'Source Serif 4 Variable', Georgia, serif; font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 700; margin: 0 0 24px; }
+.cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.carte { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: var(--muted-foreground); font-size: .95rem; }
+.vignette { width: 100%; height: 128px; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; border-radius: 16px; background: var(--muted); }
+.feuille { width: 52%; height: 78%; display: grid; place-items: center; background: #fff; border: 1px solid var(--border); border-bottom: 0; border-radius: 12px 12px 0 0; color: var(--primary); }
+.carte:hover { color: var(--foreground); }
+.carte:hover .vignette { background: #e2e2df; }
+@media (max-width: 560px) {
+  .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .vignette { height: 84px; }
 }
 
 /* Le menu de PromptBar doit pouvoir dépasser du halo */
