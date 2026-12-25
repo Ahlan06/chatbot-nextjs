@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Raccourcis } from "@/components/accueil";
 import { ChatComposer } from "@/components/chat-composer";
 import { Chargement } from "@/components/chargement";
+import { Embleme } from "@/components/embleme";
 import { Particules } from "@/components/particules";
 import {
   ActionBarMorePrimitive,
@@ -111,6 +112,8 @@ export const Thread: FC = () => {
             </ThreadPrimitive.Messages>
             <Chargement />
           </div>
+
+          {isEmpty && <Embleme />}
 
           <ThreadPrimitive.ViewportFooter
             className={cn(

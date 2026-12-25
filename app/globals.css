@@ -190,6 +190,12 @@
 .raccourcis button:hover { background: var(--accent); }
 .raccourcis button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
 
+/* Logo 3D de l’accueil : prend la place libre au-dessus de la question */
+.embleme { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; margin-bottom: 12px; }
+.embleme .toile { position: absolute; top: -16px; bottom: 0; left: 50%; width: calc(100cqw - 24px); transform: translateX(-50%); mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); }
+.embleme canvas { display: block; cursor: grab; touch-action: pan-y; }
+.embleme canvas:active { cursor: grabbing; }
+
 /* Particules en fond de l’accueil */
 .particules { position: absolute; inset: 0 0 auto 0; height: min(600px, 100%); z-index: -1; pointer-events: none; mask-image: linear-gradient(#000 55%, transparent 92%); }
 .particules > div { position: absolute; inset: 0; }

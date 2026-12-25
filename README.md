@@ -20,6 +20,7 @@ This is a portfolio project by [Ahlan MIRA](https://github.com/Ahlan06). The goa
 - Answers streamed in real time, with Markdown formatting
 - Image attachments
 - Conversations saved in the browser: reopen or delete them from the sidebar
+- 3D logo inside a particle planet on the home screen (three.js), with a static version for reduced motion
 - Prompt shortcuts on the home screen
 - Readable error messages, with full details kept in the server logs
 - Responsive layout
@@ -55,7 +56,7 @@ There is no database: conversations stay in the visitor's browser and disappear 
 |---|---|
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | AI | Vercel AI SDK, Vercel AI Gateway or OpenAI |
-| Interface | assistant-ui, React Bits, Tailwind CSS 4, Motion |
+| Interface | assistant-ui, React Bits, Tailwind CSS 4, Motion, three.js |
 | Hosting | Vercel |
 
 ## Run it locally
